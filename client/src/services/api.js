@@ -14,6 +14,30 @@ api.interceptors.request.use((config) => {
     return config;
 });
 
+// Interceptor que detecta cuando la sesión ha expirado
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        const token = localStorage.getItem('token');
+        const status = error.response?.status;
+        const message = error.response?.data?.message;
+
+        if (token && (status === 401 || (status === 403 && message === 'Invalid or expired token'))) {
+            const lang = localStorage.getItem('preferred_lang');
+
+            localStorage.clear();
+
+            if (lang) {
+                localStorage.setItem('preferred_lang', lang);
+            }
+
+            window.dispatchEvent(new Event('session-expired'));
+        }
+
+        return Promise.reject(error);
+    }
+);
+
 /* ============================ AUTH ============================ */
 export const loginUser = async (email, password) => {
     const { data } = await api.post('/auth/login', { email, password });
