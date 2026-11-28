@@ -100,7 +100,23 @@ function Register({ onNavigate }) {
             onClick={() => setShowPassword(!showPassword)}
             aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
         >
-            {showPassword ? 'Ø' : '👁️'}
+            {showPassword ? (
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 3l18 18" />
+        <path d="M10.6 10.6a2 2 0 002.8 2.8" />
+        <path d="M9.9 5.2A10.5 10.5 0 0112 5c5 0 9 7 9 7a15.5 15.5 0 01-4 4.5" />
+        <path d="M6.6 6.6C4 8.3 3 12 3 12s4 7 9 7a9.8 9.8 0 004.1-.9" />
+    </svg>
+) : (
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+    </svg>
+)}
         </button>
     </div>
 </div>
@@ -124,7 +140,23 @@ function Register({ onNavigate }) {
             onClick={() => setShowConfirm(!showConfirm)}
             aria-label={showConfirm ? 'Ocultar contraseña' : 'Mostrar contraseña'}
         >
-            {showConfirm ? 'Ø': '👁️'}
+            {showConfirm ? (
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 3l18 18" />
+        <path d="M10.6 10.6a2 2 0 002.8 2.8" />
+        <path d="M9.9 5.2A10.5 10.5 0 0112 5c5 0 9 7 9 7a15.5 15.5 0 01-4 4.5" />
+        <path d="M6.6 6.6C4 8.3 3 12 3 12s4 7 9 7a9.8 9.8 0 004.1-.9" />
+    </svg>
+) : (
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+    </svg>
+)}
         </button>
     </div>
 </div>
