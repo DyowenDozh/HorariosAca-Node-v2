@@ -1,7 +1,7 @@
 // API Service - Centraliza todas las peticiones HTTP al backend Express
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
 // Instancia de axios con interceptor que adjunta el JWT automáticamente
 const api = axios.create({ baseURL: API_URL });
