@@ -9,6 +9,7 @@ function Login({ onLoginSuccess, onNavigate }) {
     const { t } = useLanguage();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
@@ -50,15 +51,27 @@ function Login({ onLoginSuccess, onNavigate }) {
 
                     <div className="input-group">
                         <label htmlFor="password">{t('label_password')}</label>
+
+                    <div className="password-wrapper">
                         <input
-                            type="password"
-                            id="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            placeholder="********"
-                            required
-                        />
-                    </div>
+            type={showPassword ? 'text' : 'password'}
+            id="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="********"
+            required
+            />
+
+        <button
+            type="button"
+            className="toggle-password"
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            >
+            {showPassword ? 'Ø': '👁️'}
+                </button>
+                </div>
+                </div>
 
                     <button type="submit" className="submit-btn" disabled={loading}>
                         {loading ? '...' : t('btn_login')}

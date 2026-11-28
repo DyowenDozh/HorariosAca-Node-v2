@@ -1,5 +1,5 @@
 // App.jsx - Enrutamiento por estado. Vista pública por defecto: Home (landing).
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -21,6 +21,20 @@ function App() {
         setIsAuthenticated(false);
         setPublicView('home');
     };
+
+        useEffect(() => {
+        const handleSessionExpired = () => {
+            setIsAuthenticated(false);
+            setPublicView('login');
+            alert('Tu sesión ha expirado. Por favor, inicia sesión nuevamente.');
+        };
+
+        window.addEventListener('session-expired', handleSessionExpired);
+
+        return () => {
+            window.removeEventListener('session-expired', handleSessionExpired);
+        };
+    }, []);
 
     const renderPublic = () => {
         switch (publicView) {
