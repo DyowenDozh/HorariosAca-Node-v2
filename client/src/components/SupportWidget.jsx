@@ -252,6 +252,7 @@ const responderPregunta = (preguntaSeleccionada) => {
             { tipo: 'usuario', texto: preguntaSeleccionada },
             { tipo: 'bot', texto: consulta.respuesta }
         ]);
+        setMostrarPreguntas(false);
     }
 };
 
@@ -265,6 +266,7 @@ const reiniciarChat = () => {
     ]);
 
     setEntrada('');
+    setMostrarPreguntas(true);
 };
 
 
@@ -274,80 +276,46 @@ const reiniciarChat = () => {
     }
 }, [mensajes]);
 
+    const normalizar = (s) =>
+        s.toLowerCase().normalize("NFD")
+         .replace(/[\u0300-\u036f]/g, "")
+         .replace(/[¿?¡!.,]/g, "").trim();
+
     const enviarMensaje = () => {
-    const texto = entrada.trim();
+        const texto = entrada.trim();
+        if (!texto) return;
 
-    if (!texto) return;
+        setMensajes(prev => [...prev, { tipo: 'usuario', texto }]);
+        setMostrarPreguntas(false);
+        setEntrada('');
 
-    setMensajes(prev => [
-        ...prev,
-        { tipo: 'usuario', texto: texto }
-    ]);
+        const palabras = normalizar(texto).split(/\s+/).filter(p => p.length > 2);
 
-    const textoNormalizado = texto
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[¿?¡!.,]/g, "")
-        .trim();
+        const resultados = preguntasFrecuentes
+            .map(item => {
+                const preg = normalizar(item.pregunta);
+                const score = palabras.reduce((a, p) => a + (preg.includes(p) ? 1 : 0), 0);
+                return { item, score };
+            })
+            .filter(r => r.score > 0)
+            .sort((a, b) => b.score - a.score);
 
-    const palabrasClave = [
-        {
-            palabras: ["plan basico", "basico", "que incluye el basico", "funciones basicas"],
-            pregunta: "¿Cuál es la diferencia entre Básico y Premium?"
-        },
-        {
-            palabras: ["plan premium", "premium", "beneficios premium"],
-            pregunta: "¿Qué beneficios tiene Premium?"
-        },
-        {
-            palabras: ["docente", "agregar docente", "crear docente", "registrar docente", "nuevo docente"],
-            pregunta: "¿Cómo registro un profesor?"
-        },
-        {
-            palabras: ["recuperar horario", "restaurar horario", "horario eliminado"],
-            pregunta: "¿Puedo recuperar un horario eliminado?"
-        }
-    ];
-
-    const coincidencia = palabrasClave.find(grupo =>
-        grupo.palabras.some(palabra => textoNormalizado.includes(palabra))
-    );
-
-    const consulta = coincidencia
-        ? preguntasFrecuentes.find(item => item.pregunta === coincidencia.pregunta)
-        : preguntasFrecuentes.find(item => {
-            const preguntaNormalizada = item.pregunta
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .replace(/[¿?¡!.,]/g, "")
-                .trim();
-
-            return textoNormalizado.includes(preguntaNormalizada);
-        });
-
-    if (consulta) {
         setTimeout(() => {
-            setMensajes(prev => [
-                ...prev,
-                { tipo: 'bot', texto: consulta.respuesta }
-            ]);
-        }, 500);
-    } else {
-        setTimeout(() => {
-            setMensajes(prev => [
-                ...prev,
-                {
+            if (resultados.length === 0) {
+                setMensajes(prev => [...prev, {
                     tipo: 'bot',
-                    texto: 'No encontré una respuesta exacta a tu pregunta. Puedes seleccionar una de las preguntas frecuentes o contactar a nuestro equipo de soporte para recibir ayuda. 😊'
-                }
-            ]);
-        }, 500);
-    }
-
-    setEntrada('');
-};
+                    texto: 'No encontré una respuesta a tu pregunta. Prueba con otra palabra o selecciona una de las preguntas sugeridas. 😊'
+                }]);
+            } else if (resultados.length === 1 || resultados[0].score > resultados[1].score) {
+                setMensajes(prev => [...prev, { tipo: 'bot', texto: resultados[0].item.respuesta }]);
+            } else {
+                setMensajes(prev => [...prev,
+                    { tipo: 'bot', texto: 'Encontré varias preguntas relacionadas, ¿cuál te sirve?' },
+                    { tipo: 'sugerencias', opciones: resultados.slice(0, 4).map(r => r.item.pregunta) }
+                ]);
+            }
+        }, 400);
+    };
 
     const manejarEnter = (e) => {
     if (e.key === 'Enter') {
@@ -384,17 +352,21 @@ const reiniciarChat = () => {
 
           <div className="chatbot-messages" ref={mensajesRef}>
 
-    {mensajes.map((mensaje, index) => (
-    <div
-        key={index}
-        className={`chat-message ${mensaje.tipo}`}
-        
-    >
-        {mensaje.texto}
-    </div>
-))}
-
-       
+{mensajes.map((mensaje, index) =>
+    mensaje.tipo === 'sugerencias' ? (
+        <div key={index} className="chatbot-faq">
+            {mensaje.opciones.map((op, i) => (
+                <button key={i} className="faq-button" onClick={() => responderPregunta(op)}>
+                    {op}
+                </button>
+            ))}
+        </div>
+    ) : (
+        <div key={index} className={`chat-message ${mensaje.tipo}`}>
+            {mensaje.texto}
+        </div>
+    )
+)}       
 
     {mostrarPreguntas && (
     <div className="chatbot-faq" >
