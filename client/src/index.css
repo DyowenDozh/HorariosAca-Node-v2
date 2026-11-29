@@ -887,7 +887,7 @@ body {
 /* --------- Widget de soporte flotante --------- */
 .support-wrapper {
     position: fixed;
-    bottom: 85px;
+    bottom: 25px;
     right: 25px;
     display: flex;
     flex-direction: column;
@@ -963,6 +963,172 @@ body {
 
 .support-item.whatsapp { border-left: 4px solid #25D366; }
 .support-item.email { border-left: 4px solid var(--primary); }
+
+/* --------- Ventana del chatbot --------- */
+.chatbot-window {
+    width: 350px;
+    height: 520px;
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Encabezado del chatbot */
+.chatbot-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 65px;
+    width: 100%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.chatbot-title {
+    display: flex;
+    flex-direction: column;
+}
+
+.chatbot-title small {
+    opacity: 0.85;
+    font-size: 0.8rem;
+}
+
+.chatbot-header button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Área de mensajes */
+.chatbot-messages {
+    flex: 1;
+    min-height: 0;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Mensajes del chatbot y del usuario */
+.chat-message {
+    max-width: 85%;
+    padding: 11px 15px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+/* Mensajes del asistente */
+.chat-message.bot {
+    align-self: flex-start;
+    background: #faf9ff;
+    color: #333;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Mensajes del usuario */
+.chat-message.usuario {
+    align-self: flex-end;
+    background: var(--primary);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 2px 5px rgba(86, 74, 198, 0.15);
+}
+
+/* Preguntas frecuentes */
+.chatbot-faq {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.chatbot-faq button {
+    background: #fff;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.chatbot-faq button:hover {
+    background: var(--primary-light);
+    transform: translateX(3px);
+}
+
+/* Barra de entrada del chatbot */
+.chatbot-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+}
+
+.chatbot-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.chatbot-input input:focus {
+    border-color: var(--primary);
+}
+
+.chatbot-input button {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background 0.2s ease;
+}
+
+.chatbot-input button:hover {
+    background: var(--primary-dark);
+}
+
+/* Adaptación del chatbot a pantallas pequeñas */
+@media (max-width: 480px) {
+    .support-wrapper {
+        right: 15px;
+        bottom: 20px;
+    }
+
+    .chatbot-window {
+        width: calc(100vw - 30px);
+        height: 450px;
+    }
+
+    .support-item {
+        font-size: 0.85rem;
+    }
+}
+
 
 /* --------- Responsive público --------- */
 @media (max-width: 768px) {
@@ -1501,4 +1667,40 @@ body {
     cursor: pointer;
     border: none;
     padding: 0;
+}
+
+.chatbot-header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chatbot-header-buttons button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.chatbot-header-buttons button:hover {
+    opacity: 0.7;
+}
+
+
+.chatbot-suggestions-toggle {
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    margin: 8px auto;
+    transition: all 0.2s ease;
+}
+
+.chatbot-suggestions-toggle:hover {
+    background: var(--primary);
+    color: white;
 }
